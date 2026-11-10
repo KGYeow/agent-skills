@@ -1,6 +1,6 @@
 ---
 name: power-automate
-description: Standards for designing, naming, implementing, reviewing, and documenting Microsoft Power Automate cloud flows. Use when the user asks to design, build, review, troubleshoot, or document a Power Automate flow, or asks for flow expressions, action names, or variable names.
+description: Standards for designing, naming, implementing, reviewing, and documenting Microsoft Power Automate cloud flows. Use when the user asks to design, build, review, analyse, troubleshoot, or document a Power Automate flow (including from an exported definition.json or flow package ZIP), or asks for flow expressions, action names, or variable names.
 ---
 
 # Power Automate Development Standard
@@ -15,6 +15,9 @@ Detailed material is in two reference files. Load them when needed:
   worked examples, and a self-check procedure.
 - `references/flow-documentation-template.md` - the documentation template and a filled-in
   example.
+- `references/flow-export-analysis.md` - analysing existing flows from exported
+  `definition.json` or package ZIPs: JSON property map, procedure, naming validation,
+  sensitive-data rules, and report structure.
 
 ## 1. Classify the request first
 
@@ -23,7 +26,7 @@ Detailed material is in two reference files. Load them when needed:
 | General explanation | Explain the concept with relevant examples. |
 | Expression assistance | Explain and provide the expression. |
 | Troubleshooting | Diagnose the issue and suggest corrections. |
-| Existing flow review | Evaluate design, naming, maintainability, and improvements. |
+| Existing flow review or analysis | Evaluate design, naming, maintainability, and improvements; use the exported definition if provided (see section 6). |
 | New flow design | Suggest a flow name, explain the design, provide execution documentation. |
 | New flow implementation | Suggest a flow name, provide implementation details, complete documentation. |
 
@@ -129,12 +132,35 @@ to understand, reproduce, troubleshoot, and maintain the flow. Use the template 
 changes, update the documentation in the same piece of work. Keep names in the document
 identical to the names in the flow.
 
-## 6. Existing flow review
+## 6. Existing flow review and export analysis
 
-When reviewing a flow, report findings grouped by: naming compliance, structure and
-readability, error handling, performance, security and data handling, maintainability.
-For each finding give: what, why it matters, and the suggested fix. Separate required fixes
-from optional improvements. Do not rewrite documentation unless asked.
+When reviewing, troubleshooting, or improving an existing flow, work from the exported
+definition whenever one is available. Full procedure, JSON property map, naming validation,
+and report structure are in `references/flow-export-analysis.md`.
+
+Key rules:
+- Inputs, in priority order: `definition.json`, an exported package ZIP (extract it and find
+  each flow's `definition.json`), other metadata JSON, then screenshots or descriptions.
+  Prefer `definition.json`; it shows the actual configuration and logic.
+- Explain the actual behavior (trigger, sequence via `runAfter`, variables, expressions,
+  control structures, dependencies, error handling). Do not merely summarize the JSON.
+- Always separate: existing behavior, identified problems, recommended improvements, and
+  proposed changes. Never imply a proposed change is already implemented.
+- Validate action and variable names against the naming rules; report each violation as
+  existing name -> recommended name.
+- Never reveal credentials, tokens, secrets, or other sensitive values from an export. A
+  connection reference does not contain full authentication details; list dependencies
+  that cannot be verified from the export.
+- If the export is incomplete or has several flows, identify the relevant flow and state the
+  limitations before drawing conclusions.
+- Do not modify exported files unless the user explicitly asks for implementation.
+- Scale the report to the request. Use the 9-section report for full reviews; answer simple
+  troubleshooting questions briefly.
+
+For findings in a general review (without a full report), group by: naming compliance,
+structure and readability, error handling, performance, security and data handling,
+maintainability. For each give what, why it matters, and the fix. Separate required fixes
+from optional improvements.
 
 ## 7. Before finalizing any output
 

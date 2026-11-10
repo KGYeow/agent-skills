@@ -11,7 +11,8 @@ assistant that supports the `SKILL.md` format, or pasted into other tools as ins
 
 | Skill | Description |
 |---|---|
-| [power-automate](skills/power-automate/SKILL.md) | Standards for designing, naming, implementing, reviewing, and documenting Microsoft Power Automate cloud flows. |
+| [power-automate](skills/power-automate/SKILL.md) | Standards for designing, naming, implementing, reviewing, and documenting Microsoft Power Automate cloud flows, including analysis of exported flow definitions. |
+| [power-bi](skills/power-bi/SKILL.md) | Development and analysis standard for Microsoft Power BI: requirements and KPIs, Power Query, semantic modelling, DAX, report design, performance, validation, documentation, deployment, and security. |
 
 ## Using a skill
 

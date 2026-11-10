@@ -33,12 +33,10 @@ Decision shortcuts:
 
 ### A3. Query organisation
 
-- Group queries (Parameters, Functions, Staging, Transformations, Model).
-- Staging queries ingest the raw source with minimal change. Intermediate queries clean and
-  shape. Final queries load to the model. Disable load for staging and intermediate queries.
-- Reference one staging query from several final queries instead of re-importing the source
-  repeatedly (avoid duplicated source reads; note that referenced queries can still evaluate
-  the source more than once on refresh depending on the engine; verify for large sources).
+- Organise queries in layers (configuration, functions, staging, transformations, model
+  tables, support) and group them proportionally to project size. Group placement, naming
+  prefixes, load decisions, and dependency rules are defined in `power-query-organisation.md`.
+- Read each source object once and reference it downstream; do not duplicate queries.
 - Delete unused queries and steps. Name steps by effect (see `naming-conventions.md`).
 
 ### A4. Data types
@@ -113,7 +111,8 @@ executes, so less data is moved and refresh is faster.
 
 ### A9. Loading strategy and refresh efficiency
 
-- Load only tables the model uses; disable load on helpers.
+- Load only tables the model uses; decide load by each query's purpose, not its folder
+  (`power-query-organisation.md` section 5).
 - Reduce columns and rows before load; reduce precision where business-acceptable.
 - Incremental refresh for large, append-heavy fact tables: needs `RangeStart`/`RangeEnd`
   Date/Time parameters, a foldable filter on a date column, and an incremental refresh policy.
@@ -290,7 +289,8 @@ documentation before committing to a design.
   columns (keys, years, IDs); set **Data category** where relevant (geography, URL).
 - Use **Sort by column** for month names and similar attributes.
 - Use **display folders** to organise measures; use a hidden measure table or put measures
-  on their natural fact table (be consistent).
+  on their natural fact table (be consistent). Query groups, model tables, and display
+  folders are different mechanisms (`power-query-organisation.md` section 6).
 - Provide **descriptions** on tables, key columns, and every measure.
 - Define **hierarchies** for drill paths.
 - Consider turning off implicit measures (Discourage implicit measures) so report authors use

@@ -22,6 +22,7 @@ The skill works in two modes:
 | `references/naming-conventions.md` | Naming any object: report, page, visual, table, column, measure, DAX variable, query, parameter |
 | `references/requirements-and-kpis.md` | Business requirements, KPI definitions, specifications, clarifying questions |
 | `references/data-preparation-and-modelling.md` | Power Query / M, query folding, star schema, relationships, date tables, storage modes |
+| `references/power-query-organisation.md` | Query groups (folders), query classification, layer prefixes, load behavior, dependencies, `_Measures` vs query groups, example structures by project size |
 | `references/dax-standards.md` | Writing, explaining, reviewing, and optimising DAX; measure deliverable format; patterns |
 | `references/report-design.md` | Layout, chart choice, interactions, accessibility, UI/UX, theme, branding |
 | `references/performance-and-validation.md` | Diagnosing slowness; reconciling results against the source |
@@ -58,7 +59,7 @@ The skill works in two modes:
 | Naming suggestion | Recommend names with rationale (`naming-conventions.md`). |
 | Business requirement analysis | Translate requirements into KPIs and report specifications (`requirements-and-kpis.md`). |
 | DAX assistance | Provide, explain, and optimise DAX; use the measure deliverable format (`dax-standards.md`). |
-| Power Query assistance | Provide and explain M transformations (`data-preparation-and-modelling.md`). |
+| Power Query assistance | Provide and explain M transformations (`data-preparation-and-modelling.md`); advise on query groups, naming, and load (`power-query-organisation.md`). |
 | Data modelling | Recommend architecture, relationships, and practices (`data-preparation-and-modelling.md`). |
 | Report design | Recommend pages, visuals, layout, interactions (`report-design.md`). |
 | Existing project analysis | Inspect available artifacts and explain the actual implementation (`project-analysis.md`). |
@@ -105,7 +106,7 @@ examples, and rationale: `references/naming-conventions.md`.
 | Measures | Title Case with spaces; base name + qualifier suffix (`Sales Amount YTD`); no table prefix |
 | Display folders | Title Case; `\` separates levels |
 | DAX variables | PascalCase, no spaces, descriptive (`SalesPriorYear`) |
-| Power Query objects | Staging/intermediate queries prefixed (`stg_`, `int_`); final queries use business table names; parameters PascalCase; functions `fn` prefix |
+| Power Query objects | Layer prefixes only where the layer exists (`fn`, `stg_`, `tr_`); final queries use business table names; parameters PascalCase. Query groups follow the data flow (Configuration, Functions, Staging, Transformations, Model Tables, Support) and are proportional to project size. Folder placement never decides load. |
 
 ## 5. Existing solution analysis (summary)
 

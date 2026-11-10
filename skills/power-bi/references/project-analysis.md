@@ -130,7 +130,9 @@ or refresh settings exports. These supplement but do not replace model and repor
    - Hierarchies and Date table (marked, contiguous, attributes).
    - Auto date/time (look for hidden `LocalDateTable_*` tables or the related model
      annotation) (verify).
-5. **Analyse Power Query:** queries and groups, parameters, sources, transformation steps,
+5. **Analyse Power Query:** queries and groups (in model definitions, group information may
+   be stored as query-group objects or annotations, and queries with load disabled may
+   appear as shared expressions rather than tables; verify in the file), parameters, sources, transformation steps,
    staging vs final, which queries load, data types, folding risks (you cannot confirm
    actual folding from a file alone; identify likely breakers and state it as inference).
 6. **Review DAX:** use `dax-standards.md` section 12. Trace measure dependencies.
@@ -175,6 +177,11 @@ Model:
 Power Query:
 - Hardcoded paths, servers, credentials, or dates; missing parameters.
 - Duplicate source reads; no staging; steps that break folding early.
+- Query organisation (see `power-query-organisation.md`): no groups in a large project, or
+  single-query groups in a small one; staging or transformation queries that are loaded;
+  final tables with layer prefixes; queries in a group that does not match their role;
+  orphaned queries; duplicated (not referenced) source queries; load decided by habit.
+  Judge load and role from what the query does, not from its folder.
 - Unnecessary type changes or sorting; loading columns that are never used.
 - Silent error handling that drops rows.
 

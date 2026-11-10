@@ -47,7 +47,7 @@ so they stay true as data changes.
 | Fact table | Business event or process noun | Sales, Orders, Inventory Snapshots | FactSalesTable | Describes grain/event |
 | Bridge table | Combination of the two sides | Customer Account | Bridge1 | Shows what it connects |
 | Helper / disconnected table | Purpose noun, hidden if not for users | Metric Selector | Table1 | Clarifies intent |
-| Measure table (if used) | Leading underscore to sort first | _Measures | Measures2 | Optional; display folders are the alternative |
+| Measure table (if used) | Leading underscore to sort first | _Measures | Measures2 | Optional; display folders are the alternative. A semantic-model object, not a Power Query utility query (`power-query-organisation.md` section 6) |
 | Column (user-facing) | Title Case with spaces | Order Date; Customer Name | order_dt; CustomerName_ | Business-friendly |
 | Key column | Entity + `Key` or `ID`, hidden | Customer Key | cust_id_fk | Marks relationship columns; hidden from report authors |
 | Boolean column | Question-like or state wording | Is Active; Has Discount | flag1 | Reads as a filter |
@@ -96,17 +96,20 @@ Rules:
 
 ## 4. Power Query naming
 
-Loaded queries become model tables, so they follow the model rules above. Non-loaded
-queries are developer-facing and may use compact names.
+Loaded queries become model tables, so they follow the model rules above. Queries that
+are not shown to report authors are developer-facing and may use compact names.
+
+Query groups, layer prefixes (`fn`, `stg_`, `tr_`), classification, and load behavior are
+defined in `power-query-organisation.md`; this section lists the naming rules only.
 
 | Object | Convention | Correct | Incorrect | Why |
 |---|---|---|---|---|
-| Final (loaded) query | Business table name | Sales; Customer | Query1; Sales_Final_v2 | Becomes the table name |
-| Staging query (not loaded) | `stg_` + source/entity | stg_SalesRaw | Source1 | Distinguishes raw ingestion |
-| Intermediate query (not loaded) | `int_` + purpose | int_SalesCleaned | Copy of Sales | Distinguishes transformation stages |
-| Parameter | PascalCase, descriptive, no spaces | ServerName; DatabaseName; StartDate | param1; p | Easier to reference and to set in the Service |
+| Final (loaded) query | Business table name, no prefix | Sales; Customer | Query1; Sales_Final_v2 | Becomes the table name |
+| Staging query | `stg_` + source/entity | stg_SalesOrders | Source1 | Marks the raw-ingestion layer wherever it is referenced |
+| Transformation query | `tr_` + purpose | tr_SalesOrdersEnriched | Copy of Sales | Marks the intermediate layer |
+| Parameter | PascalCase, descriptive, no spaces, no prefix | ServerName; DatabaseName; StartDate | param1; p | Easier to reference and to set in the Service |
 | Function | `fn` + verb phrase | fnCleanText; fnGetPage | Function1; clean | Recognisable as a callable |
-| Query group (folder) | Title Case, layer or domain | Parameters; Functions; Staging; Transformations; Model | New Group | Shows data flow at a glance |
+| Query group (folder) | Title Case, layer or role | Configuration; Functions; Staging; Transformations; Model Tables; Support | New Group | Shows data flow at a glance |
 | Step name | Describe the effect | RemovedBlankRows; FilteredActiveCustomers | Custom1; Changed Type3 | The applied-steps pane is the query's documentation |
 
 Notes:
@@ -114,18 +117,9 @@ Notes:
   prefer PascalCase to avoid `#"..."` quoting. Be consistent within a query.
 - `RangeStart` and `RangeEnd` are the required parameter names for incremental refresh;
   do not rename them.
-- Prefix rules (`stg_`, `int_`, `fn`) apply only to queries that are not shown to
-  report authors. Disable load for them.
-
-Suggested query groups and flow:
-
-```
-Parameters      ServerName, DatabaseName
-Functions       fnCleanText
-Staging         stg_SalesRaw, stg_CustomerRaw           (load disabled)
-Transformations int_SalesCleaned, int_CustomerCleaned   (load disabled)
-Model           Sales, Customer, Date                   (loaded)
-```
+- Prefixes describe what a query is, never whether it loads. Load is decided by purpose
+  (`power-query-organisation.md` section 5). Prefixes apply to developer-facing queries only;
+  loaded model tables use business names.
 
 ## 5. Consistency checklist
 

@@ -62,10 +62,15 @@ security roles.
 
 ## A5. Power Query documentation
 
-| Query | Layer | Source | Key transformation steps | Parameters | Depends on | Loaded |
-|---|---|---|---|---|---|---|
-| stg_SalesRaw | Staging | [Source/object] | Select columns; filter rows | ServerName, DatabaseName | (none) | No |
-| Sales | Model | stg_SalesRaw | Type conversion; derived columns | | stg_SalesRaw | Yes |
+| Query | Group | Role | Source | Key transformation steps | Parameters | Depends on | Loaded |
+|---|---|---|---|---|---|---|---|
+| stg_SalesOrders | Staging | Raw extract | [Source/object] | Select columns; filter rows | ServerName, DatabaseName | (none) | No |
+| Sales | Model Tables | Fact | stg_SalesOrders | Type conversion; derived columns | | stg_SalesOrders | Yes |
+| Last Refresh | Support | Utility | (computed) | Convert UTC to local time | TimeZoneOffsetHours | (none) | Yes |
+
+Group and load values follow `power-query-organisation.md`. A measure table such as
+`_Measures` is documented under the semantic model (section A3), not here, unless it was
+created through Enter Data, in which case it also appears here as a loaded Model Tables query.
 
 Include: parameters and their purposes, functions, folding notes, error-handling approach,
 refresh strategy (full / incremental) and why.

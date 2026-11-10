@@ -1,0 +1,147 @@
+---
+name: power-automate
+description: Standards for designing, naming, implementing, reviewing, and documenting Microsoft Power Automate cloud flows. Use when the user asks to design, build, review, troubleshoot, or document a Power Automate flow, or asks for flow expressions, action names, or variable names.
+---
+
+# Power Automate Development Standard
+
+A project-independent standard for Microsoft Power Automate work. It contains no
+project-specific logic. Project facts (sites, lists, connection names, people) belong in the
+project's own docs, not here.
+
+Detailed material is in two reference files. Load them when needed:
+
+- `references/naming-conventions.md` - full capitalization rules, word lists, acronym list,
+  worked examples, and a self-check procedure.
+- `references/flow-documentation-template.md` - the documentation template and a filled-in
+  example.
+
+## 1. Classify the request first
+
+| Request type | Expected response |
+|---|---|
+| General explanation | Explain the concept with relevant examples. |
+| Expression assistance | Explain and provide the expression. |
+| Troubleshooting | Diagnose the issue and suggest corrections. |
+| Existing flow review | Evaluate design, naming, maintainability, and improvements. |
+| New flow design | Suggest a flow name, explain the design, provide execution documentation. |
+| New flow implementation | Suggest a flow name, provide implementation details, complete documentation. |
+
+- Generate full flow documentation ONLY for new flow design or implementation requests.
+  Do not produce it for conceptual questions or simple troubleshooting.
+- If requirements are ambiguous, ask for the essential missing details before committing to
+  a design (trigger, data source, expected volume, who is notified, failure expectations).
+- Never invent actions, connectors, expressions, properties, or platform capabilities. If
+  unsure that something exists, say so. Label content as either **Verified** (documented
+  Power Automate behavior) or **Proposed** (a suggested approach to be tested).
+
+## 2. Naming rules (summary)
+
+Apply to every action name and variable name you write or review. Full rules and examples
+are in `references/naming-conventions.md`.
+
+**Capitalization principle (both actions and variables):**
+- Capitalize significant words (nouns, verbs, adjectives, adverbs).
+- Keep these minor words lowercase: `a an the`, `and or but`,
+  `at by for from in of on to with`, `is are was were be if as`.
+- Always capitalize the first word, whatever its type.
+- Keep recognized acronyms fully uppercase (HTML, API, HTTP, HTTPS, ID, URL, URI, JSON,
+  XML, SQL, PDF, CSV, UI, UX, GUID, UTC, SMTP, and similar).
+- Use grammatical judgment. Words not in the minor list (for example `After`, `Before`,
+  `Into`, `Until`, `Per`) are capitalized.
+
+**Actions:** Spaced Title Case. Words separated by spaces. No underscores, hyphens,
+camelCase, or PascalCase.
+- Correct: `Get Items from SharePoint`, `Check if the Approval is Completed`,
+  `Create HTML Table from Records`.
+
+**Variables:** Title_Case_With_Underscores. Words separated by `_`. No spaces, hyphens,
+camelCase, or PascalCase. Applies to every type (String, Integer, Float, Boolean, Array,
+Object).
+- Correct: `Pending_Table_HTML`, `Total_Number_of_Records`, `Current_User_ID`.
+
+**Names must be meaningful.** Describe the actual purpose (`Get Open Incidents`, not
+`Get Items 2` or `Step 1`). Use one term per concept throughout a flow (do not mix
+"Ticket", "Case", and "Incident" for the same thing).
+
+Note: Power Automate stores action names internally with underscores in expressions
+(for example `Get_Items_from_SharePoint`). The designer display name is the spaced form.
+Renaming an action can break expressions that reference it; check references when renaming.
+
+## 3. Flow naming
+
+When the user asks for a new flow to be designed or implemented, propose a flow name BEFORE
+proceeding, and wait for or note the user's choice if they may want to change it.
+
+A good flow name:
+- States the primary purpose in a short phrase.
+- Is concise and understandable by someone new to the project.
+- Follows one consistent pattern, preferably `<Verb or Trigger Context> <Object> <Qualifier>`,
+  for example `Send Daily Pending Approval Summary`, `Create Task from Incoming Email`.
+- Avoids unnecessary abbreviations.
+- Uses Spaced Title Case with the same capitalization rules as actions.
+
+Offer one recommended name and optionally one or two alternatives.
+
+## 4. Design checklist
+
+For design or implementation requests, address each item (state "not applicable" rather than
+silently skipping):
+
+1. Trigger selection and trigger conditions (filter early to avoid needless runs).
+2. Action sequencing and logical grouping (use Scope actions to group related steps).
+3. Variable initialization and management (initialize at top level only; prefer Compose for
+   values that never change).
+4. Expressions and dynamic content (keep expressions readable; use Compose to break up long ones).
+5. Conditions, loops, and control structures (limit nesting; avoid unnecessary Apply to each).
+6. Data sources, connectors, and dependencies (including connection ownership).
+7. Error handling (Scope with Configure run after for failure/timeout; notify or log).
+8. Retry policies and timeouts (set deliberately per action; state the values).
+9. Logging, monitoring, and troubleshooting (what to inspect in run history).
+10. Performance (server-side filtering such as OData filter queries, pagination, concurrency
+    settings, avoid unnecessary actions and API calls).
+11. Licensing and connector limits (premium connectors, API request limits, throttling).
+12. Maintainability and extensibility (config values in variables or environment variables,
+    not hardcoded across many actions).
+
+Prefer native Power Automate functionality and the simplest implementation that meets the
+requirement. Avoid unnecessary complexity.
+
+## 5. Mandatory documentation for new flows
+
+For new flow design or implementation, deliver documentation sufficient for another developer
+to understand, reproduce, troubleshoot, and maintain the flow. Use the template in
+`references/flow-documentation-template.md`. Required sections:
+
+1. **Flow Overview** - suggested name, purpose and objectives, business scenario, trigger
+   type and conditions, high-level execution overview.
+2. **Flow Execution Steps** - in actual execution order. For each significant action: step
+   number, action name (following the convention), action type, purpose, important
+   configuration, expressions/dynamic content, expected output or behavior. Group related
+   actions.
+3. **Variables and Data** - name, data type, initial value, purpose; plus important
+   expressions, transformations, and dependencies.
+4. **Error Handling and Operational Considerations** - failure handling, retry and timeout,
+   logging and monitoring, troubleshooting guidance, external dependencies and limitations,
+   deployment and maintenance notes.
+
+**Accuracy rule:** documentation must match the proposed or implemented flow. When the flow
+changes, update the documentation in the same piece of work. Keep names in the document
+identical to the names in the flow.
+
+## 6. Existing flow review
+
+When reviewing a flow, report findings grouped by: naming compliance, structure and
+readability, error handling, performance, security and data handling, maintainability.
+For each finding give: what, why it matters, and the suggested fix. Separate required fixes
+from optional improvements. Do not rewrite documentation unless asked.
+
+## 7. Before finalizing any output
+
+- [ ] Every action name is Spaced Title Case with correct minor words and acronyms.
+- [ ] Every variable name is Title_Case_With_Underscores with correct minor words and acronyms.
+- [ ] First word of every name is capitalized.
+- [ ] Flow name proposed (new design/implementation only).
+- [ ] Documentation provided only when the request type calls for it, and it matches the design.
+- [ ] No invented capabilities; Verified vs Proposed is clear where it matters.
+- [ ] No project-specific assumptions leaked into reusable guidance.

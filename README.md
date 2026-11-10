@@ -1,0 +1,30 @@
+# Agent Skills
+
+Personal, reusable skills for AI coding assistants. Each skill is a self-contained folder
+under `skills/` with a `SKILL.md` file (YAML front-matter with `name` and `description`,
+followed by Markdown instructions) and optional `references/` files.
+
+The skills are plain Markdown and are not tied to one tool. They can be used with any
+assistant that supports the `SKILL.md` format, or pasted into other tools as instructions.
+
+## Skills
+
+| Skill | Description |
+|---|---|
+| [power-automate](skills/power-automate/SKILL.md) | Standards for designing, naming, implementing, reviewing, and documenting Microsoft Power Automate cloud flows. |
+
+## Using a skill
+
+Copy or link a skill folder into the skills directory of your assistant. For Kiro on Windows,
+link it into `~/.kiro/skills/` with a junction:
+
+```powershell
+New-Item -ItemType Junction -Path "$HOME\.kiro\skills\power-automate" -Target "<repo>\skills\power-automate"
+```
+
+## Adding a skill
+
+1. Create `skills/<skill-name>/SKILL.md` (lowercase name, hyphens for spaces).
+2. Start the file with front-matter containing `name` and `description`.
+3. Put long reference material in `skills/<skill-name>/references/`.
+4. Add a row to the table above.

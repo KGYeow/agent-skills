@@ -15,6 +15,7 @@ assistant that supports the `SKILL.md` format, or pasted into other tools as ins
 | [power-bi](skills/power-bi/SKILL.md) | Development and analysis standard for Microsoft Power BI: requirements and KPIs, Power Query, semantic modelling, DAX, report design, performance, validation, documentation, deployment, and security. |
 | [frontend-development](skills/frontend-development/SKILL.md) | Technical implementation standard for frontend applications: architecture, components, UI library integration, styling, responsive implementation, state, forms, API integration, security, accessibility, performance, testing, debugging, and code review. Complements ui-ux-and-design-systems. |
 | [ui-ux-and-design-systems](skills/ui-ux-and-design-systems/SKILL.md) | Design intelligence standard for UI and UX: application- and page-type aware design, component and pattern selection, design systems, tokens, theming, interaction states, responsive and accessible design, enterprise data-heavy interfaces, and usability review. Complements frontend-development. |
+| [database-development](skills/database-development/SKILL.md) | Provider-independent database engineering standard: data modelling and normalization, SQL, integrity, transactions and concurrency, indexing and performance, security, migrations, data operations, backup and monitoring, ORM integration, testing, and analysis of existing databases, with coverage of SQL Server, PostgreSQL, MySQL/MariaDB, Oracle, SQLite and NoSQL options. |
 
 ## Using a skill
 

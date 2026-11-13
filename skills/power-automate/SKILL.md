@@ -9,12 +9,20 @@ A project-independent standard for Microsoft Power Automate work. It contains no
 project-specific logic. Project facts (sites, lists, connection names, people) belong in the
 project's own docs, not here.
 
-Detailed material is in two reference files. Load them when needed:
+Detailed material is in the reference files below. Load only what the task needs:
 
 - `references/naming-conventions.md` - full capitalization rules, word lists, acronym list,
   worked examples, and a self-check procedure.
 - `references/flow-documentation-template.md` - the documentation template and a filled-in
   example.
+- `references/expressions-and-data-handling.md` - expression syntax, null-safe access, dates
+  and time zones, Select/Filter/Parse JSON, variables vs Compose, common pitfalls.
+- `references/error-handling-and-resilience.md` - Scope try/catch/finally, run-after,
+  retry and timeout settings, idempotency, loop prevention, alerting, monitoring.
+- `references/performance-and-licensing.md` - trigger conditions, server-side filtering,
+  pagination, concurrency, throttling, limits, connector licensing and DLP (verify numbers).
+- `references/flow-architecture-and-alm.md` - design principles, flow types, structure,
+  child flows, solutions, connection references, environment variables, ownership, governance.
 - `references/flow-export-analysis.md` - analysing existing flows from exported
   `definition.json` or package ZIPs: JSON property map, procedure, naming validation,
   sensitive-data rules, and report structure.
@@ -109,6 +117,22 @@ silently skipping):
 
 Prefer native Power Automate functionality and the simplest implementation that meets the
 requirement. Avoid unnecessary complexity.
+
+Where to look for depth on each item:
+| Checklist items | Reference |
+|---|---|
+| 1, 2, 6, 12 (trigger choice, structure, dependencies, configuration) | `flow-architecture-and-alm.md` |
+| 3, 4 (variables, expressions, dynamic content) | `expressions-and-data-handling.md` |
+| 5 (conditions and loops) | `flow-architecture-and-alm.md`, `expressions-and-data-handling.md` |
+| 7, 8, 9 (errors, retry and timeout, logging) | `error-handling-and-resilience.md` |
+| 10, 11 (performance, licensing, limits) | `performance-and-licensing.md` |
+
+Limits, throttling values, connector classifications and licence rules change often. State
+them as guidance to verify against current Microsoft documentation, not as fixed facts.
+
+When a flow touches other domains, keep to flow design and defer the rest: SQL and schema
+questions to `database-development`, report and model design to `power-bi`, API or UI
+implementation to `frontend-development`.
 
 ## 5. Mandatory documentation for new flows
 

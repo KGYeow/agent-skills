@@ -33,8 +33,14 @@ point out any contradictions.
 ```
 
 Solution exports store flows differently (workflow JSON files inside the solution package).
-(verify) Locate the file that contains a `triggers` and `actions` section under a
-`definition` object.
+Locate the file that contains a `triggers` and `actions` section under a `definition`
+object. Observed legacy solution ZIPs keep these under a `Workflows` folder; solutions
+unpacked in the YAML source-control format keep cloud flows under `modernflows/`. A solution
+flow's JSON is the same container Dataverse stores in the `clientdata` column (`properties`
+with `connectionReferences` and `definition`, plus `schemaVersion`). Solutions also carry
+connection reference and environment variable definitions; read them as dependencies.
+For the documented-versus-observed details of each format see
+`flow-packaging-and-solutions.md`.
 
 ### Multiple flows or incomplete exports
 
@@ -196,4 +202,16 @@ Treat the exported files as read-only. Do not edit `definition.json` or any expo
 unless the user explicitly asks for implementation or modification. When asked for changes,
 prefer describing the edit steps for the Power Automate designer, or provide a modified copy
 and state clearly that it has not been imported or tested. Prefer testing changes in a copy
-of the flow.
+of the flow. Never overwrite the original export or package.
+
+### Comparing and modifying an export
+
+When the user asks to change an exported flow, or to compare it with a proposed version:
+1. Finish the analysis above first, and state the current behavior.
+2. Preserve existing behavior and metadata unless a change was requested; avoid restructuring.
+3. Write the result to a new file; follow `flow-definition-generation.md` section 13 for the
+   procedure (change summary, renamed-key impact, risks).
+4. Compare old and new (a text diff of the two JSON files is enough) and report added,
+   changed and removed actions, `runAfter` changes, expressions, variables and connections.
+5. Validate with `flow-validation-and-deployment.md` and state the level reached. The export
+   is also the best baseline for connector structure when generating new actions.

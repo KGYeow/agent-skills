@@ -17,6 +17,7 @@ Scope: Finally          <- Configure run after: Catch "is successful", "has fail
 ```
 - Group related actions into a **Scope** named by purpose (for example `Try Process Requests`, `Catch Process Requests`; follow `naming-conventions.md`, which allows no hyphens, and use a consistent prefix pattern if the project has one).
 - A scope's status is `Failed` if any inner action failed, so a single run-after on the scope covers everything inside.
+- **Terminate cannot be placed inside Apply to each (Foreach) or Do until loops** (documented in the workflow actions reference). Record per-item failures and call Terminate after the loop, in the catch scope.
 - Use `result('Try_Scope_Name')` in the catch scope: it returns an array with the results of the actions in the scope. Filter for failures with **Filter array** where `item()?['status']` is `Failed` (also `TimedOut`) to get the error details (`error/code`, `error/message`, action name).
 - Keep catch logic simple and robust: failures inside the catch scope are hard to diagnose and can hide the original error. Avoid complex expressions there; use `coalesce` and `?`.
 - Nested scopes: error handling inside loops needs its own try/catch if one bad item must not stop the rest; otherwise a failure inside **Apply to each** stops that iteration chain (subsequent iterations still run if concurrency allows, but the run ends as failed).

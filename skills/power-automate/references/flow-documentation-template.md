@@ -55,6 +55,23 @@ Dependencies: [lists, tables, mailboxes, files, environment variables, child flo
 | External dependencies and limitations | [Throttling, licensing, API limits, ownership of connections] |
 | Deployment and maintenance | [Solution packaging, environments, owners, change process] |
 
+## 5. Generated Artifact, Import and Test Notes
+Include only when the assistant generated a definition or package. Otherwise write "Not applicable".
+
+| Topic | Detail |
+|---|---|
+| Artifacts | [File names and type: definition JSON, clientdata JSON, draft package, deployment settings example] |
+| Validation level reached | [1 JSON / 2 static / 3 connector / 4 package / 5 platform / 6 runtime; and what was not performed] |
+| Connector verification | [Per connector action: export-verified, reference-checked, or unverified, with the reason] |
+| Unverified items | [Observed or Proposed content, dynamic schemas, environment-specific values] |
+| Required connections | [Connector, purpose, connection or connection reference, expected owner, licensing/DLP to confirm] |
+| Environment variables | [Name, type, purpose, example non-secret value; secrets via Key Vault] |
+| Dependencies | [Lists, tables, mailboxes, child flows, APIs that must exist] |
+| Import mechanism and steps | [Solution import / Dataverse API / legacy package, with the steps and the target environment] |
+| Post-import configuration | [Bind connections, set variables, owners and sharing, turn on] |
+| Test plan | [Normal, boundary and failure cases, expected results, how to verify] |
+| Known limitations | [Anything that needs designer completion, a re-export, or administrator input] |
+
 ---
 
 # Worked Example
@@ -115,3 +132,6 @@ connection account can send from.
 | Troubleshooting guidance | Empty email: check the filter query and column internal names. No run: check that the flow is turned on and the connection is valid. |
 | External dependencies and limitations | Connection owned by a named account; if the account is disabled the flow fails. SharePoint list view threshold applies to large lists. |
 | Deployment and maintenance | Package in a solution; use connection references; keep this document updated whenever the flow changes. |
+
+## 5. Generated Artifact, Import and Test Notes
+Not applicable. This example is a design with documentation; no definition or package was generated.

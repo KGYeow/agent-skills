@@ -11,7 +11,7 @@ assistant that supports the `SKILL.md` format, or pasted into other tools as ins
 
 | Skill | Description |
 |---|---|
-| [power-automate](skills/power-automate/SKILL.md) | Standards for designing, naming, implementing, reviewing, and documenting Microsoft Power Automate cloud flows, including analysis of exported flow definitions. |
+| [power-automate](skills/power-automate/SKILL.md) | Standards for designing, naming, implementing, reviewing, and documenting Microsoft Power Automate cloud flows, including analysis of exported flow definitions, AI-assisted flow definition generation, package and solution preparation, validation levels, and import and test guidance. |
 | [power-bi](skills/power-bi/SKILL.md) | Development and analysis standard for Microsoft Power BI: requirements and KPIs, Power Query, semantic modelling, DAX, report design, performance, validation, documentation, deployment, and security. |
 | [frontend-development](skills/frontend-development/SKILL.md) | Technical implementation standard for frontend applications: architecture, components, UI library integration, styling, responsive implementation, state, forms, API integration, security, accessibility, performance, testing, debugging, and code review. Complements ui-ux-and-design-systems. |
 | [ui-ux-and-design-systems](skills/ui-ux-and-design-systems/SKILL.md) | Design intelligence standard for UI and UX: application- and page-type aware design, component and pattern selection, design systems, tokens, theming, interaction states, responsive and accessible design, enterprise data-heavy interfaces, and usability review. Complements frontend-development. |

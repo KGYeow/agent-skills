@@ -1,7 +1,7 @@
 # Application-Type and Page-Type Aware Design
 
 Identify both the application type and the page type before choosing layout and components.
-Lists are illustrative. Mixed products (e.g. an ERP with dashboards and a self-service portal) apply
+Shell-level layout (sidebar, topbar, canvas) per application type: see `layout-architecture-and-shell-patterns.md`. Lists are illustrative. Mixed products (e.g. an ERP with dashboards and a self-service portal) apply
 different approaches per area, while sharing one design system.
 
 ## Application types

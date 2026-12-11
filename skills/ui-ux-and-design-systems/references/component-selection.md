@@ -23,6 +23,8 @@ Prefer the simplest component that supports the task. Avoid:
 - Carousels for important content; tabs for sequential steps; tooltips for essential information.
 
 ## A. Page structure and layout
+Shell-level choices (sidebar, topbar, canvas, header placement, combinations) and comparing shells: see `layout-architecture-and-shell-patterns.md`. The rows below cover individual components.
+
 | Component | Use when | Avoid / caution |
 |---|---|---|
 | Hero section | Public/landing pages needing a single message and CTA | Internal tools; heavy media hurting load and legibility |

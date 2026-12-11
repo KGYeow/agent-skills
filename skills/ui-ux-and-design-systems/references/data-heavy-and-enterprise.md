@@ -56,6 +56,7 @@ Balance density and readability; let user expertise and frequency of use guide t
 - Line-item editors (grids within forms): add/remove rows, totals, keyboard entry.
 
 ## Navigation for complex applications
+Shell patterns and their trade-offs: see `layout-architecture-and-shell-patterns.md`.
 - Persistent, predictable global navigation (sidebar or top bar) grouped by domain/module; limit depth (2-3 levels); show current location and breadcrumbs.
 - Search / command access for large feature sets; favourites and recents for frequent items.
 - Role-based visibility: hide irrelevant modules; clearly explain unavailable actions when users expect them.

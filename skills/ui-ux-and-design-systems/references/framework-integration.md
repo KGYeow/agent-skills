@@ -8,7 +8,7 @@ below; a redesign needs all of it.
 - Frontend framework and UI component library, with versions.
 - CSS framework and styling approach.
 - Theme configuration, design tokens, typography and colour standards.
-- Existing layouts, shells, navigation structure and patterns.
+- Existing layouts, shells, navigation structure and patterns (shell evaluation: `layout-architecture-and-shell-patterns.md`).
 - Reusable components already built (search before proposing new ones).
 - Existing responsive behaviour and breakpoints.
 - Existing accessibility implementation and known gaps.

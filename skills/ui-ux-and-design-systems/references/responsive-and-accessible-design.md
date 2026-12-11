@@ -15,7 +15,7 @@ change the component or interaction model per screen class.
 5. Prefer fluid layouts that adapt to content; add breakpoints where the design breaks, not at device names.
 6. Consider context of use: phone in the field vs desktop at a desk; one-handed use; intermittent connectivity.
 
-### Component transformations (illustrative)
+For the application shell (sidebar, topbar, page header, inset or floating canvas) per screen class, see `layout-architecture-and-shell-patterns.md` section 9.
 | Component | Large screens | Small screens |
 |---|---|---|
 | Sidebar navigation | Persistent, collapsible | Drawer from a menu button, or bottom navigation for 3-5 key destinations |

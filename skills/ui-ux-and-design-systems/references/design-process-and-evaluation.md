@@ -28,7 +28,7 @@ Balance four forces: visual quality, usability, business requirements, technical
 4. **Page type:** identify (see `application-and-page-types.md`).
 5. **Information hierarchy:** what must be seen first, what compared, what is secondary, what can be hidden until requested.
 6. **Density and relationships:** how much data, how structured, how related; choose density appropriate to expert vs occasional users.
-7. **Layout and navigation:** choose the structure that matches the hierarchy and the application's navigation model.
+7. **Layout and navigation:** choose the structure that matches the hierarchy and the application's navigation model. For a new or redesigned application shell, use `layout-architecture-and-shell-patterns.md` (decision framework and comparison of alternatives) before page-level layout.
 8. **Components:** select by task and content (`component-selection.md`).
 9. **Interactions and states:** define states and behaviours (`interaction-and-states.md`).
 10. **Responsive and accessibility:** decide presentation per screen class and inclusive requirements (`responsive-and-accessible-design.md`).

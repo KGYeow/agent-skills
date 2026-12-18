@@ -26,6 +26,10 @@ Design for the audience and the decision. Every element should earn its place.
 
 ## 3. Choosing a visual
 
+The tool-independent chart guidance (choice by question, volume limits, accessible alternatives) lives in the
+`ui-ux-and-design-systems` skill, `references/charts-and-data-visualisation.md`; use it when available. The table
+below maps those choices to Power BI visuals.
+
 | Analytical purpose | Suitable visuals | Avoid |
 |---|---|---|
 | Single headline value | Card, KPI visual (with target/trend) | Gauge unless a target/range matters |

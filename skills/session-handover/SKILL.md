@@ -13,7 +13,7 @@ prompt that tells the next AI exactly how to continue.
 ## Reference files (load only what the task needs)
 | File | Use for |
 |---|---|
-| `references/handover-documentation-standard.md` | Section menus per scenario (conversation, task/project, development), detail levels, Markdown conventions, file naming and location, updating an existing handover, the next-session prompt structure |
+| `references/handover-documentation-standard.md` | Section menus per scenario (conversation, task/project, development), detail levels, Markdown conventions, file naming and location, updating an existing handover, the next-session prompt structure, the cold-reader check |
 | `references/context-prioritization-guidelines.md` | What to keep and drop, status labels (fact, requirement, decision, recommendation, assumption, open question), superseded decisions, user corrections, uncertainty, avoiding duplication, privacy and redaction |
 | `references/session-resumption-workflow.md` | Reading a handover, reading supporting material, verifying current state, finding discrepancies, summarising understanding, resuming without repeating work |
 | `references/development-handover-guidelines.md` | Extra guidance for software, database, automation and BI work: stack, structure, progress, conventions, configuration, Git state, testing evidence, blockers, security. Load only for technical handovers |
@@ -45,10 +45,11 @@ prompt that tells the next AI exactly how to continue.
 4. **Sort what you found** using the status labels in `context-prioritization-guidelines.md`: confirmed facts, user requirements, user-approved decisions, verified work, AI recommendations (accepted or not), assumptions, open questions.
 5. **Write the handover** with only the sections that apply (`handover-documentation-standard.md`). Summarise and point to sources instead of copying large content, but say which source to read and why.
 6. **Check for secrets and unnecessary personal data**; redact.
-7. **Save or present it.** Save only where a sensible location exists or the user asks. Check for an existing handover first; do not overwrite one without preserving its relevant history.
-8. **Generate the next-session prompt** (section 6), specific to this task.
-9. **Present the result:** the saved location (or the document), the complete prompt in a separate block, and one or two sentences on how to use them. Never report "handover created" without showing the prompt.
-10. **State what was not verified** and any gaps.
+7. **Cold-reader check** (Standard and Comprehensive levels): predict the questions a reader with no context would ask, check that the handover answers them, and fix the gaps (`handover-documentation-standard.md` section 11). Skip for Quick handovers unless the user asks.
+8. **Save or present it.** Save only where a sensible location exists or the user asks. Check for an existing handover first; do not overwrite one without preserving its relevant history.
+9. **Generate the next-session prompt** (section 6), specific to this task.
+10. **Present the result:** the saved location (or the document), the complete prompt in a separate block, and one or two sentences on how to use them. Never report "handover created" without showing the prompt.
+11. **State what was not verified** and any gaps.
 
 ## 4. Scenario recognition
 | Scenario | Typical content | Do not include |
@@ -112,5 +113,6 @@ a claim about the past, not proof of the present; the current state wins.
 - Corrections, rejected approaches and superseded decisions are preserved.
 - Completion claims are backed by evidence; gaps are stated.
 - No secrets or unnecessary personal data.
+- For Standard and Comprehensive handovers, the cold-reader check found no unanswered essential question.
 - Sources are referenced with the reason to read them.
 - The next-session prompt is present, separate, task-specific and tells the next AI what to read, verify and do first.

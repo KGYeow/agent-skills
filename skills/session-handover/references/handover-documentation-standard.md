@@ -151,3 +151,28 @@ Show, in this order:
 2. The complete next-session prompt in its own code block.
 3. One or two sentences: start a new session, paste the prompt, make sure the handover and listed documents are accessible to it.
 4. Gaps, unverified items and redactions, briefly.
+
+## 11. Cold-reader check
+A handover is written by someone who knows everything about the task and read by someone who knows
+nothing. The check finds what only the author can fill in.
+
+1. **Predict 5-10 questions** a capable reader with no context would need answered before acting,
+   for example: What is the goal? What is finished and how do I know? What must I not change? What was
+   decided and what is only a suggestion? Where are the files? What do I do first? What is blocked?
+2. **Answer each question from the handover alone,** ignoring everything you know from the session.
+   Mark each as answered, partly answered or missing.
+3. **Look for ambiguity, contradictions and hidden assumptions:** terms used before they are
+   defined, "the file" or "the issue" without saying which, decisions stated in two different ways,
+   status words ("done", "working") without evidence.
+4. **Fix the gaps in the handover,** not in the reply, and keep the fix short.
+
+Ways to run it:
+- **Without a separate agent (works in any assistant):** do steps 1-3 yourself, deliberately reading
+  only the handover text; or ask the user to paste the handover and the questions into a new chat and
+  report what the new session could not answer.
+- **With an isolated agent or fresh session available:** give it only the handover and the
+  questions, then compare its answers with the truth. A fresh context gives a more honest result than
+  self-review.
+
+Record nothing about the check in the handover itself unless a gap could not be fixed; then list it
+under open questions.

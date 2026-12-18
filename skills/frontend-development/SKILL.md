@@ -23,8 +23,18 @@ the result is maintainable, readable, accessible, secure and performant, and fit
 | `references/security.md` | XSS, CSRF, CSP, token storage, dependencies, secrets, frontend vs backend responsibility |
 | `references/accessibility.md` | Semantic HTML, keyboard, focus, ARIA, dialogs/menus, contrast, motion, testing |
 | `references/performance.md` | Measuring first, Core Web Vitals, rendering, bundles, images, fonts, caching, large lists |
-| `references/testing-and-quality.md` | Test levels and tools, what to test, a11y/visual/cross-browser testing, tooling checks |
+| `references/testing-and-quality.md` | Test levels and tools, what to test, browser end-to-end workflow, a11y/visual/cross-browser testing, tooling checks |
 | `references/debugging-and-code-review.md` | Diagnosing common frontend failures; review checklist; defect vs suggestion labelling |
+
+### Stack-specific references (load only the one matching the project)
+| File | Use for |
+|---|---|
+| `references/blazor-mudblazor.md` | Blazor render models, prerendering, component lifecycle and parameters, data access per render model, JavaScript interop, MudBlazor setup, theming, variants and data components, bUnit and Playwright notes, common failures |
+| `references/vue.md` | Vue version and API style, reactivity pitfalls, props and events, state and routing, Nuxt/SSR hydration, component-library theming, testing, common failures |
+
+The rest of this skill stays framework-neutral. For a stack without a file here, apply the general
+references and the framework's official documentation; add a new `references/<stack>.md` with the
+same structure when the stack is used regularly.
 
 ## 1. Core principles
 1. **Investigate before changing.** Read the project; never assume generic conventions.
@@ -65,7 +75,7 @@ Do not produce long plans or documents for small tasks.
 ## 4. Working workflow
 Adjust depth to the task (section 3).
 1. **Understand the requirement.** Clarify only what blocks correct work; state assumptions otherwise.
-2. **Investigate** the project (`project-investigation.md`): framework, versions, structure, existing components, styling, state, API layer, tests, build.
+2. **Investigate** the project (`project-investigation.md`): framework, versions, structure, existing components, styling, state, API layer, tests, build. Load the matching stack-specific reference if one exists.
 3. **Identify conventions** to follow (naming, file layout, patterns, lint/format rules).
 4. **Gather design input.** Use provided specs, mockups, tokens and existing screens. If absent, apply the project's existing look and established UI/UX principles; do not block on missing design. Defer layout, component-choice, visual and UX decisions to the `ui-ux-and-design-systems` skill when available (see section 5).
 5. **Choose an approach.** Prefer reuse > composition > configuration > new code. Weigh dependency cost before adding any package (maintenance, size, licence, overlap, security).
@@ -90,7 +100,10 @@ skill is unavailable, choose a conventional, accessible default, keep it easy to
 tell the user what you assumed.
 
 When to consult `ui-ux-and-design-systems` (use it if available; otherwise apply sound judgment):
+- Choosing an application shell or navigation model (its `layout-architecture-and-shell-patterns.md`).
 - Choosing a page layout, navigation pattern or component type (its `component-selection.md`, `application-and-page-types.md`).
+- Choosing or building a chart (`charts-and-data-visualisation.md`).
+- Visual polish, variants and emphasis (`visual-craft.md`); labels, button text and messages (`ux-writing-and-terminology.md`).
 - Defining states, empty/loading/error feedback, or confirmation flows (`interaction-and-states.md`).
 - Creating or changing tokens, themes, dark mode or branding mapping (`design-systems-and-theming.md`).
 - Dense data tables, filters, bulk actions or enterprise forms (`data-heavy-and-enterprise.md`).

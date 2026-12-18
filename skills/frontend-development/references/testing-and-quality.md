@@ -30,6 +30,30 @@ Prefer many fast unit/component tests, a moderate number of integration tests, a
 - **Cross-browser:** run e2e on Chromium, Firefox and WebKit (Playwright projects) or per the project's browser support matrix; check Safari/iOS specifically for known divergences (date inputs, viewport units, scroll, flex/gap edge cases). Real-device or cloud-device testing for critical flows when the audience demands.
 - **Accessibility:** automated axe check in component or e2e tests per major view/state; keyboard flow tests for dialogs, menus, forms.
 
+## Browser end-to-end workflow
+1. **Start the app in a known state.** Use the project's script or the test runner's built-in
+   web-server option; seed or mock data; wait for readiness by polling a health URL or port, never a
+   fixed sleep; stop the app afterwards. (Convention)
+2. **Look before acting.** When writing a new test, open the page first and inspect the accessible
+   structure or a screenshot, then choose selectors by role, label and text. (Convention)
+3. **Wait for a specific state,** not time: an element visible and enabled, text, URL or a specific
+   response. Avoid fixed sleeps, and avoid waiting for "network idle": apps with persistent
+   connections (server-driven UI, WebSockets, server-sent events, polling) may never be idle, and idle
+   does not mean ready. (Convention)
+4. **Wait for interactivity on server-rendered pages.** Prerendered or server-rendered controls can be
+   visible before hydration or interactive startup finishes; clicks in that window are lost. Wait for a
+   signal that the page is interactive. (Convention)
+5. **Isolate each test:** a fresh browser context, unique test data, and saved authentication state
+   reused instead of logging in through the UI in every test. (Convention)
+6. **Treat console errors and failed requests as signals;** collect them and fail or report on
+   unexpected ones. (Context-dependent)
+7. **Run headless by default;** use headed mode, traces, screenshots and video for debugging and
+   on failure in CI. (Convention)
+
+Pitfalls: selectors tied to generated class names or DOM structure; tests that depend on each other;
+asserting before data loads; hard-coded dates and time zones; animations that make screenshots
+unstable (disable or wait for them to finish).
+
 ## Test quality rules
 - Arrange-Act-Assert; one behaviour per test; descriptive names stating the behaviour and condition.
 - Deterministic: control time (fake timers/clock), randomness, network, locale and timezone; avoid sleeps, use auto-waiting and `findBy`/`expect.poll`/web-first assertions.

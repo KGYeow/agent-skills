@@ -13,6 +13,8 @@ Plus: design principles (a few statements that guide trade-offs), documentation,
 Encourage consistency without making the system restrictive. Provide escape hatches and a route to propose additions. A design system serves product teams; it is not an end in itself. A small project may need only tokens plus a handful of documented components.
 
 ## Design tokens
+How to apply tokens well (hierarchy, colour proportion, spacing rhythm, variants) is in `visual-craft.md`.
+
 **Tiers (Convention):**
 1. **Primitive / global:** raw palette and scales (`blue-500`, `space-4`).
 2. **Semantic / alias:** purpose-based (`color-text-primary`, `color-surface`, `color-border-subtle`, `color-action-primary`, `color-status-danger`).

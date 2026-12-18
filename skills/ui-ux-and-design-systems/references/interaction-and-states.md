@@ -71,6 +71,7 @@ Design the whole experience, not only the populated happy path.
 - Announce dynamic feedback to assistive technology (implementation detail for `frontend-development`).
 
 ### Writing messages
+Wider guidance on interface text (terminology, button wording, capitalisation, empty-state copy) is in `ux-writing-and-terminology.md`.
 - Say what happened, why (if useful), and what to do next, in plain language.
 - Avoid blame ("You entered an invalid...") and codes without explanation; include codes only as secondary reference.
 - Be consistent in tone, terminology and button labels (Save, Cancel, Delete, not a mix of synonyms).

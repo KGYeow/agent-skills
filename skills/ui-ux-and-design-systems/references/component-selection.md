@@ -102,7 +102,7 @@ Form principles: labels above fields by default (fast scanning, narrow screens);
 | Kanban board | Items moving through states; workflow overview | Large numbers of items per column without filters; no keyboard alternative |
 | Calendar / scheduler | Date-based events, availability | Simple date selection |
 | KPI card / statistic panel | Key figures with context (delta, period, target, trend) | Numbers without context; too many |
-| Charts | Trends (line), comparisons (bar), composition (stacked bar; pie only for few parts), distributions (histogram), relationships (scatter) | 3D, dual-axis confusion, decoration; always label axes/units; provide table alternative |
+| Charts | Answering a question about trends, comparison, ranking, share, target, distribution or change; choose by question using `charts-and-data-visualisation.md` | Decoration, 3D, a chart where a KPI card or table answers faster; always label axes/units and provide a table alternative |
 | Progress bar / indicator | Known progress (determinate) or unknown (indeterminate) | Faking progress |
 | Avatar / profile panel | Identify people | Without name when identity matters |
 | Status indicator | Record/workflow states: text label plus icon/colour | Colour-only; too many statuses (merge similar states) |

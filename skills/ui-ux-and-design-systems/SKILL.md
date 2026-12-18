@@ -1,6 +1,6 @@
 ---
 name: ui-ux-and-design-systems
-description: Design intelligence standard for user interfaces and user experience - UI and UX fundamentals, application-type and page-type aware design, application layout architecture and shell patterns, UI component and pattern selection, design systems, design tokens, theming, interaction states, responsive and accessible design, enterprise and data-heavy interfaces, usability review and design handoff. Use when the user asks to design, plan, evaluate, critique, structure or improve screens, flows, layouts, application shells, sidebars, topbars, navigation, component choices, themes or design systems, or asks which UI pattern or component to use. Code implementation belongs to the frontend-development skill.
+description: Design intelligence standard for user interfaces and user experience - UI and UX fundamentals, application-type and page-type aware design, application layout architecture and shell patterns, UI component and pattern selection, design systems, design tokens, theming, visual craft, UX writing and terminology, charts and data visualisation, interaction states, responsive and accessible design, enterprise and data-heavy interfaces, usability review and design handoff. Use when the user asks to design, plan, evaluate, critique, structure or improve screens, flows, layouts, application shells, sidebars, topbars, navigation, component choices, themes or design systems, or asks which UI pattern or component to use. Code implementation belongs to the frontend-development skill; Power BI report and visual specifics belong to the power-bi skill.
 ---
 # UI/UX and Design Systems Standard
 
@@ -21,6 +21,9 @@ their users and application type, and practical to implement with the project's 
 | `references/interaction-and-states.md` | Component states, interaction modes, motion, confirmation and destructive flows, empty/loading/error/exceptional states |
 | `references/design-systems-and-theming.md` | Tokens vs components vs patterns vs guidelines, scales, themes, dark mode, branding separation, governance |
 | `references/responsive-and-accessible-design.md` | Design-level responsive strategies per component type and inclusive design requirements |
+| `references/charts-and-data-visualisation.md` | Chart choice by question, when not to use each chart, volume guides, non-colour encoding, accessible alternatives, keyboard behaviour for interactive charts |
+| `references/visual-craft.md` | Applying tokens well: visual direction, hierarchy levers, typography and colour application, spacing rhythm, surfaces, variants by intent, icons, structure that carries meaning, tells of template-like UI, polish review |
+| `references/ux-writing-and-terminology.md` | Interface text: voice and tone, terminology and glossary, capitalisation, button and link wording, labels and helper text, empty states, confirmations, dates and numbers, localisation readiness |
 | `references/data-heavy-and-enterprise.md` | Tables and grids, filtering, bulk actions, inline editing, dense forms, drill-down, audit and workflow indicators |
 | `references/framework-integration.md` | Investigating the existing UI stack and translating a design into its components; trade-offs for framework changes |
 
@@ -56,6 +59,9 @@ Do not criticise a design merely because it differs from your preferred style.
 | Major redesign / new application | Full process, flows, information architecture, component inventory, design-system foundations, phased delivery. |
 | Review / critique of existing UI | Evaluate against the review dimensions; classify findings; give actionable improvements. |
 | Theme / design-system work | `design-systems-and-theming.md`; inspect existing tokens first. |
+| Visual design or "looks unprofessional" | `visual-craft.md`: set or check the visual direction, then the polish review. |
+| Interface text, labels or terminology | `ux-writing-and-terminology.md`; follow the project's glossary or style guide first. |
+| Chart or dashboard visual choice | `charts-and-data-visualisation.md`: choose by the question the reader must answer. |
 
 Do not produce wireframes, mockups or long documents unless the task benefits from them.
 Small changes get small answers.
@@ -72,7 +78,7 @@ Adjust depth to the task (section 3).
 8. Define page-level layout structures (page header, sections, tables, forms, split views, content width) within that shell.
 9. Select components using the selection tests; prefer what the framework already provides.
 10. Define interaction and states (default, hover, focus, loading, empty, error...) and responsive behaviour.
-11. Apply visual design principles and design-system conventions (tokens, surfaces, spacing, theming); check consistency.
+11. Apply visual design principles and design-system conventions (tokens, surfaces, spacing, theming) using `visual-craft.md`; check consistency.
 12. Evaluate accessibility, usability and feasibility with the existing UI framework.
 13. Present or implement the recommendation (section 5) and review for usability, consistency and practicality.
 
@@ -112,5 +118,6 @@ Before finalising a non-trivial design confirm:
 - Works across supported screen sizes with a deliberate (not merely shrunk) presentation.
 - Contrast, keyboard, labels, non-colour status cues and touch targets are addressed.
 - Consistent with the project's design system and framework; no needless new library.
-- Terminology, labels and messages are clear, consistent and in the user's language.
+- Terminology, labels and messages are clear, consistent and in the user's language (`ux-writing-and-terminology.md`).
+- No decorative structure or template defaults without a reason (`visual-craft.md` section 11).
 - Assumptions about users, data volume and branding are stated.
